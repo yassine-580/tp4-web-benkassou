@@ -9,6 +9,7 @@ import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.google.genai.GoogleGenAiChatModel;
 import dev.langchain4j.service.AiServices;
 import jakarta.enterprise.context.Dependent;
+import jakarta.inject.Inject;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -22,6 +23,9 @@ public class LlmClient implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private record Echange(String question, String reponse) implements Serializable {}
+
+    @Inject
+    private DocumentationRag documentation;
 
     private String systemRole;
     private final List<Echange> derniersEchanges = new ArrayList<>();
@@ -71,6 +75,7 @@ public class LlmClient implements Serializable {
         this.assistant = AiServices.builder(Assistant.class)
                                    .chatModel(model)
                                    .chatMemory(chatMemory)
+                                   .retrievalAugmentor(documentation.augmentor(model))
                                    .build();
         restaurerMemoire();
     }
