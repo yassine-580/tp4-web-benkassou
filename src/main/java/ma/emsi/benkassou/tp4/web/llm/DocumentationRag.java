@@ -6,6 +6,7 @@ import dev.langchain4j.rag.DefaultRetrievalAugmentor;
 import dev.langchain4j.rag.RetrievalAugmentor;
 import dev.langchain4j.rag.content.retriever.ContentRetriever;
 import dev.langchain4j.rag.query.router.LanguageModelQueryRouter;
+import dev.langchain4j.rag.query.transformer.CompressingQueryTransformer;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
 
@@ -30,6 +31,7 @@ public class DocumentationRag {
         ));
         return DefaultRetrievalAugmentor.builder()
                 .queryRouter(routeur)
+                .queryTransformer(new CompressingQueryTransformer(chatModel))
                 .build();
     }
 }
